@@ -26,6 +26,7 @@ jobs:
       - name: Crear proyecto Android
         run: |
           npx cap add android
+          sed -i 's|</manifest>|    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Usar la misma clave de firma en cada compilación
